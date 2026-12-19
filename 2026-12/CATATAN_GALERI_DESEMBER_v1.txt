@@ -1,0 +1,73 @@
+GALERI FOTO & VIDEO - BAPTIS BAYI DESEMBER 2026
+Paroki Curug - Gereja St. Helena, Lippo Karawaci  |  Subsie Baptis Bayi
+=====================================================================
+
+ALAMAT GALERI
+  https://sthcurug.github.io/baptisbayi/2026-12/
+
+PASSWORD
+  BaptisBayi-202612k
+  (huruf besar-kecil harus persis sama)
+
+CARA MEMAKAI (untuk umat / orang tua)
+  1. Buka alamat galeri, masukkan password, tekan Unlock.
+     Centang "Remember on this device" supaya tidak perlu mengetik ulang di HP sendiri.
+  2. Pilih album (Camera 01, Camera 02, ...). Klik foto untuk melihat besar.
+  3. Tombol unduh (ikon panah ke bawah) mengunduh FILE ASLI kualitas penuh dari Google Drive.
+  4. Tombol tema di kanan atas: Otomatis (ikuti HP/komputer) -> Terang -> Gelap.
+  5. Tombol logout di kanan atas: mengunci galeri lagi di perangkat itu
+     (penting kalau membuka galeri di komputer/HP orang lain).
+
+---------------------------------------------------------------------
+BAGIAN DI BAWAH INI UNTUK PENGELOLA (jangan dibagikan ke umat)
+---------------------------------------------------------------------
+
+SUSUNAN GOOGLE DRIVE (akun helena.baptisbayi@gmail.com)
+  Foto                                  (Dibatasi)   <- terdaftar di Apps Script
+  ├── (folder Desember)                 (Dibatasi)   <- galeri Desember
+  │   ├── Camera 01 / ... / Videos      (Siapa saja yang memiliki link)
+  ├── Foto Baptis Bayi - 2026-11-08     (Dibatasi)   <- galeri November
+  │   ├── Camera 01                     (Siapa saja yang memiliki link)
+  │   ├── Camera 02 / Camera 03 / ...   (Siapa saja yang memiliki link)
+  │   └── Videos                        (Siapa saja yang memiliki link)
+  ├── Foto Baptis Bayi - 2026-10-11
+  └── Summary Materi Baptis Bayi
+
+MENAMBAH ALBUM KE GALERI YANG SUDAH ADA
+  1. Buat sub-folder baru di dalam folder bulan (mis. folder Desember).
+  2. Upload foto/video ke sub-folder itu.
+  3. Bagikan sub-folder itu: Akses umum -> "Siapa saja yang memiliki link" -> Pelihat.
+  4. Selesai. Album muncul di galeri paling lama +/- 10 menit. Tidak perlu mengubah kode.
+  CATATAN URUTAN: folder induk diatur "Dibatasi" LEBIH DULU, baru sub-folder dibuka
+  "Siapa saja yang memiliki link". Kalau folder induk diubah belakangan, Google Drive
+  ikut mengubah semua sub-folder menjadi Dibatasi dan foto tidak akan tampil.
+
+GALERI BULAN BERIKUTNYA (mis. Januari)
+  Apps Script TIDAK perlu diubah dan TIDAK perlu deploy ulang.
+  1. Di dalam folder "Foto", buat folder bulan baru (biarkan Dibatasi), lalu sub-folder
+     per kamera/album, bagikan tiap sub-folder "Siapa saja yang memiliki link".
+  2. Buat index.html baru dari galeri_drive_v17.html:
+       - isi CONFIG (judul bulan itu, GA_ID: "G-1ZF558BD1Q"),
+       - buat LOCKED dengan: Script URL yang sama, ACCESS_KEY yang sama,
+         link folder bulan yang baru, dan password bulan itu
+         (pakai buat_locked_v13.py atau alat_kunci_v13.html dari paket template).
+  3. Upload ke GitHub repo baptisbayi dalam folder baru, mis. 2027-01/index.html.
+  Atau minta bantuan Claude dengan menyebutkan: judul, password, dan link folder bulan baru.
+
+DATA TEKNIS (RAHASIA - jangan dibagikan)
+  Apps Script project : "Galeri Baptis Bayi" (akun helena.baptisbayi@gmail.com)
+  Script URL (/exec)  : https://script.google.com/macros/s/AKfycbyzq2kfqEIQpTHGHnyLnJQfAZI4517vZhivo2yeSO-3eChcf-sV6OIfzmYcbqR4AkVpHw/exec
+  ACCESS_KEY          : TIDAK ditulis di sini. Ada di file galeri_script_baptisbayi_v2.gs
+                        (baris const ACCESS_KEY). Simpan file .gs itu di tempat aman,
+                        JANGAN di-upload ke GitHub.
+  Kalau script diubah : Deploy -> Manage deployments -> Edit (ikon pensil) ->
+                        Version: New version -> Deploy (supaya URL /exec tetap sama).
+
+ISI PAKET INI
+  index.html                       -> galeri Desember (v17). Upload ke GitHub: baptisbayi/2026-12/
+  galeri_script_baptisbayi_v2.gs   -> kode Apps Script (RAHASIA, berisi ACCESS_KEY)
+  galeri_drive_v17.html            -> template kosong v17 untuk bulan-bulan berikutnya
+  CATATAN_GALERI_DESEMBER_v1.txt   -> catatan ini
+
+VERSI GALERI
+  v17 - sama dengan galeri November (tema terang/gelap, logout, logo di tab, Google Analytics).
