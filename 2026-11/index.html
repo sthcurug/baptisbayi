@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#0f131c">
 <title>Photo Gallery</title>
 <!--
-  Google Drive Photo Gallery — v17 template ("Atelier" design, light/dark/system theme, password protected, photos + videos)
+  Google Drive Photo Gallery — v18 template ("Atelier" design, light/dark/system theme, password protected, photos + videos)
+  v18: on phones the Google Drive video player fills the viewer, so its controls no longer cover the video;
+       built-in player gets more time to start on slow mobile connections.
   v17: optional Google Analytics 4 (GA_ID); folder/photo IDs are never sent to Analytics.
   v16: browser tab icon (favicon) uses LOGO_URL.
   v15: photo viewer (lightbox) follows the chosen theme too.
@@ -14,7 +16,7 @@
        (album lists cached per tab + prefetched, instant lightbox preview, lighter hero image).
   (c) Nick Aden
 
-  SETUP: fill in the CONFIG block below (see PANDUAN_SETUP_v17.md).
+  SETUP: fill in the CONFIG block below (see PANDUAN_SETUP_v18.md).
   The folder can also be changed via URL:  index.html?folder=FOLDER_ID&title=Infant%20Baptism
 -->
 <script>
@@ -512,6 +514,7 @@ h1.hero-t{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5.2vw,64
 .lb-vid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 8px}
 .lb-vid video{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;background:#000;outline:0}
 .lb-vid iframe{width:min(100%,calc((100vh - 220px) * 16 / 9));aspect-ratio:16/9;max-height:100%;border:0;border-radius:6px;background:#000}
+@media (max-aspect-ratio:1/1),(max-height:560px){.lb-vid{padding:0}.lb-vid iframe{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}}
 .lb.vid .nav{top:40%}
 .vbadge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;
   padding:6px 12px 6px 8px;border-radius:999px;background:rgba(10,14,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -1591,7 +1594,7 @@ html[data-theme="light"] .zoom input::-webkit-slider-thumb{box-shadow:0 0 0 1px 
   lbImg.referrerPolicy = "no-referrer";
   // ---------- Video ----------
   // 1) pemutar bawaan browser langsung dari Drive (MP4 H.264/AAC)
-  // 2) bila gagal / tidak termuat dalam 10 detik: pemutar Google Drive (iframe)
+  // 2) bila gagal / tidak termuat dalam 20 detik: pemutar Google Drive (iframe)
   const vidSrc = f => `https://drive.usercontent.google.com/download?id=${f.id}&export=download&confirm=t`;
   const vidPreview = f => `https://drive.google.com/file/d/${f.id}/preview`;
   let vidTimer = null, vidMode = store.get("galeri_vplayer") || "auto";
@@ -1621,7 +1624,7 @@ html[data-theme="light"] .zoom input::-webkit-slider-thumb{box-shadow:0 0 0 1px 
     let siap = false;
     v.addEventListener("loadedmetadata", () => { siap = true; clearTimeout(vidTimer); $("lbSpin").classList.remove("show"); }, { once: true });
     v.addEventListener("error", () => { if (tampil[idx] === f) putarDrive(f, "Using Google Drive player"); }, { once: true });
-    vidTimer = setTimeout(() => { if (!siap && tampil[idx] === f) putarDrive(f, "Using Google Drive player"); }, 10000);
+    vidTimer = setTimeout(() => { if (!siap && tampil[idx] === f) putarDrive(f, "Using Google Drive player"); }, 20000);
     v.src = vidSrc(f);
     v.play().catch(() => {});
   }
